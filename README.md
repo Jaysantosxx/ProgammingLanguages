@@ -169,7 +169,7 @@ Para mais detalhes sobre a especificação formal do projeto, acesse:
 
 <div align="center">
 
-Feito com ☕ e paixão por engenharia de software por **Jayana Santos**  
+Feito com paixão por engenharia de software por **Jayana Santos**  
 [GitHub (@Jaysantosxx)](https://github.com/Jaysantosxx) 
 
 </div>
