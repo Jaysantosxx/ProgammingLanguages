@@ -1,76 +1,82 @@
-# MiniLang Forge
+<div align="center">
 
-### Um compilador didático que transforma código simples em Assembly
+#  MiniLang Forge
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Targets](https://img.shields.io/badge/Targets-x86%20%7C%20Hack-6F42C1)](#arquitetura-do-compilador)
-[![Status](https://img.shields.io/badge/Status-Concluído-2EA44F)](#)
-[![License](https://img.shields.io/badge/License-Não%20informada-lightgrey)](#)
+**Um compilador didático de ponta a ponta que transforma código de alto nível em Assembly (x86 e Hack).**
 
-**MiniLang Forge** é um compilador de ponta a ponta desenvolvido em Python. Ele lê uma linguagem imperativa própria, cria uma Árvore Sintática Abstrata (AST), valida a sintaxe e gera código Assembly para duas arquiteturas distintas:
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Targets](https://img.shields.io/badge/Targets-x86_32bit%20%7C%20Hack-6F42C1?style=for-the-badge)](#-arquitetura-do-compilador)
+[![Status](https://img.shields.io/badge/Status-Concluído-2EA44F?style=for-the-badge)](#)
+[![Architecture](https://img.shields.io/badge/Design-Clean_Architecture-blueviolet?style=for-the-badge)](#-arquitetura-do-compilador)
 
-- **x86 NASM 32-bit**
-- **Hack Assembly, Nand2Tetris**
+<br/>
 
-O projeto demonstra, na prática, os principais fundamentos de construção de compiladores: análise léxica, análise sintática, modelagem de AST e geração de código de baixo nível.
+> *Desenvolvido para demonstrar domínio prático nos fundamentos de ciência da computação: design de compiladores, análise sintática, modelagem de Árvores Sintáticas Abstratas (AST) e geração de código de máquina.*
+
+</div>
+
+---
+
+##  Por que este projeto importa? 
+
+O **MiniLang Forge** não é apenas um script de automação; é a implementação de um **compilador completo** escrito em Python puro. O projeto comprova competências avançadas em:
+* **Construção de Front-end de Compiladores:** Desenvolvimento de um *Lexer*, *Parser Recursivo* e geração de Árvore Sintática Abstrata (AST).
+* **Geração de Código de Baixo Nível (Back-end):** Tradução otimizada de nós da AST para múltiplas arquiteturas de hardware (`x86 32-bit NASM` e a arquitetura educacional `Hack` da suíte *Nand2Tetris*).
+* **Gerenciamento de Recursos & Lógica:** Manipulação rigorosa de pilha (*stack*), registradores (`EAX`, `EBX`, `A`, `D`, `M`), *labels* dinâmicos e controle de fluxo de saltos condicionais (*jumps*).
 
 ---
 
-### Principais diferenciais
-
-- Pipeline completo de compilação em apenas uma biblioteca padrão Python
-- CLI simples, com visualização opcional da AST
-- Dois backends independentes para arquiteturas diferentes
-- Suporte a variáveis, expressões aritméticas, condições e loops `while`
-- Geração de arquivos `.asm` prontos para inspeção
-- Código organizado em módulos com responsabilidades separadas
-
----
-## 🛠️ Tecnologias e Conceitos Aplicados
+## Tecnologias e Conceitos Aplicados
 
 | Domínio de Engenharia | Tecnologias & Conceitos | Descrição Técnica |
 | :--- | :--- | :--- |
-| **🧠 Linguagem & Core** | ![Python](https://img.shields.io/badge/Python_3-3776AB?style=flat-square&logo=python&logoColor=white) | Base do compilador / interpretador e da suíte de ferramentas. |
-| **💻 Interface & CLI** | `argparse` | Interface de linha de comando robusta e amigável para parâmetros. |
-| **⚙️ Compilador (Front-end)** | **Lexer**, **Parser Recursivo**, **AST** | Análise léxica, construção de árvore sintática abstrata e gramática. |
-| **⚙️ Compilador (Back-end)** | **Geração de Código** (x86 & Hack) | Tradução da AST para código de máquina alvo e arquiteturas de hardware. |
-| **🖥️ Arquiteturas de Baixo Nível** | ![NASM](https://img.shields.io/badge/NASM-32bit-orange?style=flat-square) **Nand2Tetris** | Emulação de hardware, montagem e mapeamento de registradores. |
-| **🏗️ Estruturas & Lógica** | **Pilha**, **Labels**, **Saltos (Jumps)** | Gerenciamento de escopo, fluxo de controle e pilha de execução. |
-## Arquitetura do compilador
+| **Linguagem & Core** | ![Python](https://img.shields.io/badge/Python_3-3776AB?style=flat-square&logo=python&logoColor=white) | Linguagem base para toda a lógica do compilador, sem dependências externas. |
+| **Interface & CLI** | `argparse` | Interface de linha de comando robusta, flexível e intuitiva. |
+| **Compilador (Front-end)** | **Lexer**, **Parser Recursivo**, **AST** | Análise léxica, verificação gramatical e estruturação de nós sintáticos. |
+| **Compilador (Back-end)** | **Geração de Código** (x86 & Hack) | Tradução estruturada para múltiplos alvos de hardware independentes. |
+| **Arquiteturas de Baixo Nível** | ![NASM](https://img.shields.io/badge/NASM-32bit-orange?style=flat-square) **Nand2Tetris (Hack)** | Emulação de arquiteturas reais e teóricas de processadores. |
+| **Estruturas & Lógica** | **Pilha**, **Registradores**, **Labels & Jumps** | Gerenciamento de escopo, fluxo de controle e resolução de saltos condicionais. |
 
-### Pipeline
+---
 
-<img width="1123" height="360" alt="image" src="https://github.com/user-attachments/assets/c944daf6-97a0-4951-aff6-5e86de808e9e" />
+##  Arquitetura do Compilador
 
-### Estrutura do projeto
+### 🔄 Pipeline de Execução
+
+```text
+Código .mini ──> [Lexer] ──> Tokens ──> [Parser] ──> Árvore AST ──> [Code Generation] ──> Código .asm (x86 ou Hack)
+```
+
+<p align="center">
+  <img width="900" alt="Diagrama do Pipeline" src="https://github.com/user-attachments/assets/c944daf6-97a0-4951-aff6-5e86de808e9e" />
+</p>
+
+###  Estrutura Modular do Repositório
 
 ```text
 CompilerLanguanges/
-├── compile.py
+├── compile.py                      # Ponto de entrada (CLI do compilador)
 ├── src/
-│   ├── lexer.py
-│   ├── parser.py
-│   ├── ast_nodes.py
-│   ├── codegen_x86.py
-│   └── codegen_hack.py
-├── examples/
+│   ├── lexer.py                    # Análise léxica (tokens)
+│   ├── parser.py                   # Análise sintática (Parser recursivo & AST)
+│   ├── ast_nodes.py                # Modelagem dos nós da árvore sintática
+│   ├── codegen_x86.py              # Back-end para arquitetura x86 NASM 32-bit
+│   └── codegen_hack.py             # Back-end para arquitetura Hack (Nand2Tetris)
+├── examples/                       # Códigos de exemplo em MiniLang
 │   ├── programa.mini
 │   ├── multiplicacao.mini
 │   └── while_aninhado.mini
-├── output/
-│   ├── programa_x86.asm
-│   ├── programa_hack.asm
-│   └── multiplicacao_x86.asm
-└── docs/
+├── output/                         # Arquivos .asm gerados após a compilação
+└── docs/                           # Documentação técnica detalhada
     ├── 01_gramatica.md
     └── 02_transpilacao.md
 ```
 
 ---
 
-## Mini linguagem
+##  A Mini Linguagem
 
-Exemplo de programa válido:
+O compilador dá suporte a uma linguagem imperativa estruturada. Veja um exemplo de código válido aceito pelo parser:
 
 ```text
 var a = 3;
@@ -82,114 +88,79 @@ while (c > 0) {
 }
 ```
 
-### Recursos suportados
-
-- Declaração de variáveis inteiras com `var`
-- Atribuição de valores
-- Operadores aritméticos: `+`, `-`, `*`
-- Operadores relacionais: `>`, `<`, `>=`, `<=`, `==`, `!=`
-- Estruturas `while` com suporte a aninhamento
-- Comentários de linha com `//`
-- Expressões entre parênteses
+###  Recursos Suportados
+* Declaração explícita de variáveis inteiras (`var`) e atribuição de valores.
+* Operadores aritméticos: soma (`+`), subtração (`-`) e multiplicação (`*`).
+* Operadores relacionais: `>`, `<`, `>=`, `<=`, `==`, `!=`.
+* Estruturas de controle de fluxo `while` com suporte total a aninhamento.
+* Comentários de linha (`//`) e suporte a expressões entre parênteses para precedência.
 
 ---
 
-## Como executar
+## Como Executar
 
 ### Pré-requisitos
+* **Python 3.8+** instalado no sistema.
+* Nenhuma biblioteca externa necessária (utiliza apenas a biblioteca padrão do Python).
 
-- Python 3.8 ou superior
-- Nenhuma dependência externa
-
-### 1. Acesse a pasta do projeto
-
+### 1️⃣ Clonar o Repositório
 ```bash
 cd CompilerLanguanges
 ```
 
-### 2. Gere Assembly x86
-
+### 2️⃣ Gerar Assembly x86 NASM
 ```bash
 python compile.py examples/programa.mini --target x86
 ```
 
-### 3. Gere Assembly Hack
-
+### 3️⃣ Gerar Assembly Hack (Nand2Tetris)
 ```bash
 python compile.py examples/programa.mini --target hack
 ```
 
-### 4. Salve o resultado em um arquivo
-
+### 4️⃣ Salvar a Saída em um Destino Personalizado
 ```bash
 python compile.py examples/programa.mini --target x86 --out output/meu_programa.asm
 ```
 
-### 5. Inspecione a AST
-
+### 5️⃣ Inspecionar a Árvore Sintática (AST) no Terminal
 ```bash
 python compile.py examples/programa.mini --target hack --ast
 ```
 
 ---
 
-## Exemplos disponíveis
+## Exemplos e Casos de Uso Disponíveis
 
-| Arquivo | Demonstra |
-|---|---|
-| `examples/programa.mini` | Declarações, expressão aritmética e loop |
-| `examples/multiplicacao.mini` | Operação de multiplicação |
-| `examples/while_aninhado.mini` | Estrutura `while` dentro de outro `while` |
+| Arquivo de Exemplo | O que demonstra na prática |
+| :--- | :--- |
+| `examples/programa.mini` | Declaração de variáveis, expressões aritméticas básicas e loops condicionais. |
+| `examples/multiplicacao.mini` | Tratamento de lógica multiplicativa de baixo nível. |
+| `examples/while_aninhado.mini` | Capacidade do parser e geradores de lidar com escopos e loops aninhados complexos. |
 
-Os Assembly gerados estão armazenados na pasta [`output/`](output/).
-
----
-
-## Funcionamento técnico
-
-### Front-end
-
-- O **lexer** identifica palavras-chave, identificadores, números, operadores e pontuação.
-- O **parser** aplica a gramática da linguagem e cria nós da AST.
-- Erros léxicos e sintáticos são capturados e apresentados no terminal.
-
-### Back-end x86
-
-O gerador NASM:
-
-- Aloca variáveis na seção `.data`
-- Usa registradores `EAX` e `EBX`
-- Usa a pilha para preservar operandos intermediários
-- Traduz condições para instruções `CMP` e saltos condicionais
-- Cria labels exclusivos para cada loop
-
-### Back-end Hack
-
-O gerador Hack:
-
-- Representa variáveis como símbolos da memória
-- Usa `A`, `D` e `M` conforme a arquitetura Nand2Tetris
-- Utiliza registradores temporários `R13` e `R14`
-- Implementa multiplicação por meio de adição repetida
-- Gera labels e saltos para controle de fluxo
+*Os códigos Assembly resultantes ficam armazenados de forma organizada na pasta [`output/`](output/).*
 
 ---
 
-## Documentação técnica
+## Sob o Capô: Detalhes Técnicos de Implementação
 
-- [Gramática e limitações da linguagem](docs/01_gramatica.md)
-- [Transpiração para Assembly com exemplos](docs/02_transpilacao.md)
+* **Front-end:** O *lexer* varre o código caractere por caractere convertendo-os em tokens tipados. Em seguida, o *parser* consome esses tokens aplicando regras gramaticais por descida recursiva, gerando nós estruturados na AST. Erros de sintaxe ou léxicos são capturados e tratados de forma amigável no console.
+* **Back-end x86 (NASM):** Organiza variáveis na seção `.data`, mapeia registradores de uso geral como `EAX` e `EBX`, e utiliza a pilha para preservar resultados intermediários de operações. As condições e loops geram instruções `CMP` seguidas de saltos condicionais customizados com *labels* únicos.
+* **Back-end Hack (Nand2Tetris):** Gerencia variáveis como endereços de memória simbólicos, utilizando os registradores dedicados `A`, `D`, `M` e registradores temporários auxiliares (`R13`, `R14`) para manter a integridade das operações e traduzir loops eficientemente.
 
 ---
 
-## Sobre o projeto
+## Documentação Técnica Aprofundada
 
-Este repositório foi criado para consolidar conhecimentos em:
+Para mais detalhes sobre a especificação formal do projeto, acesse:
+* [Gramática e limitações da linguagem](docs/01_gramatica.md)
+* [Processo de transpiração para Assembly com exemplos detalhados](docs/02_transpilacao.md)
 
-- Construção de linguagens e compiladores
-- Organização de projetos em Python
-- Arquiteturas de processadores
-- Assembly e gerenciamento de baixo nível
-- Desenvolvimento de ferramentas de linha de comando
+---
 
-Desenvolvido por [Jayana Santos](https://github.com/Jaysantosxx).
+<div align="center">
+
+Feito com ☕ e paixão por engenharia de software por **Jayana Santos**  
+[GitHub (@Jaysantosxx)](https://github.com/Jaysantosxx) 
+
+</div>
