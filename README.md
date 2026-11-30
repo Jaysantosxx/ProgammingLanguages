@@ -20,9 +20,11 @@
 ##  Por que este projeto importa? 
 
 O **MiniLang Forge** não é apenas um script de automação; é a implementação de um **compilador completo** escrito em Python puro. O projeto comprova competências avançadas em:
-* **Construção de Front-end de Compiladores:** Desenvolvimento de um *Lexer*, *Parser Recursivo* e geração de Árvore Sintática Abstrata (AST).
-* **Geração de Código de Baixo Nível (Back-end):** Tradução otimizada de nós da AST para múltiplas arquiteturas de hardware (`x86 32-bit NASM` e a arquitetura educacional `Hack` da suíte *Nand2Tetris*).
-* **Gerenciamento de Recursos & Lógica:** Manipulação rigorosa de pilha (*stack*), registradores (`EAX`, `EBX`, `A`, `D`, `M`), *labels* dinâmicos e controle de fluxo de saltos condicionais (*jumps*).
+:envelope: **Construção de Front-end de Compiladores:** Desenvolvimento de um *Lexer*, *Parser Recursivo* e geração de Árvore Sintática Abstrata (AST).
+
+:envelope: **Geração de Código de Baixo Nível (Back-end):** Tradução otimizada de nós da AST para múltiplas arquiteturas de hardware (`x86 32-bit NASM` e a arquitetura educacional `Hack` da suíte *Nand2Tetris*).
+
+:envelope: **Gerenciamento de Recursos & Lógica:** Manipulação rigorosa de pilha (*stack*), registradores (`EAX`, `EBX`, `A`, `D`, `M`), *labels* dinâmicos e controle de fluxo de saltos condicionais (*jumps*).
 
 ---
 
@@ -42,10 +44,6 @@ O **MiniLang Forge** não é apenas um script de automação; é a implementaç�
 ##  Arquitetura do Compilador
 
 ### 🔄 Pipeline de Execução
-
-```text
-Código .mini ──> [Lexer] ──> Tokens ──> [Parser] ──> Árvore AST ──> [Code Generation] ──> Código .asm (x86 ou Hack)
-```
 
 <p align="center">
   <img width="900" alt="Diagrama do Pipeline" src="https://github.com/user-attachments/assets/c944daf6-97a0-4951-aff6-5e86de808e9e" />
@@ -89,19 +87,26 @@ while (c > 0) {
 ```
 
 ###  Recursos Suportados
-* Declaração explícita de variáveis inteiras (`var`) e atribuição de valores.
-* Operadores aritméticos: soma (`+`), subtração (`-`) e multiplicação (`*`).
-* Operadores relacionais: `>`, `<`, `>=`, `<=`, `==`, `!=`.
-* Estruturas de controle de fluxo `while` com suporte total a aninhamento.
-* Comentários de linha (`//`) e suporte a expressões entre parênteses para precedência.
+
+:outbox_tray: Declaração explícita de variáveis inteiras (`var`) e atribuição de valores.
+
+:outbox_tray: Operadores aritméticos: soma (`+`), subtração (`-`) e multiplicação (`*`).
+
+:outbox_tray: Operadores relacionais: `>`, `<`, `>=`, `<=`, `==`, `!=`.
+
+:outbox_tray: Estruturas de controle de fluxo `while` com suporte total a aninhamento.
+
+:outbox_tray: Comentários de linha (`//`) e suporte a expressões entre parênteses para precedência.
 
 ---
 
 ## Como Executar
 
 ### Pré-requisitos
-* **Python 3.8+** instalado no sistema.
-* Nenhuma biblioteca externa necessária (utiliza apenas a biblioteca padrão do Python).
+
+:pushpin: **Python 3.8+** instalado no sistema.
+
+:pushpin: Nenhuma biblioteca externa necessária (utiliza apenas a biblioteca padrão do Python).
 
 ### 1️⃣ Clonar o Repositório
 ```bash
@@ -144,17 +149,21 @@ python compile.py examples/programa.mini --target hack --ast
 
 ## Sob o Capô: Detalhes Técnicos de Implementação
 
-* **Front-end:** O *lexer* varre o código caractere por caractere convertendo-os em tokens tipados. Em seguida, o *parser* consome esses tokens aplicando regras gramaticais por descida recursiva, gerando nós estruturados na AST. Erros de sintaxe ou léxicos são capturados e tratados de forma amigável no console.
-* **Back-end x86 (NASM):** Organiza variáveis na seção `.data`, mapeia registradores de uso geral como `EAX` e `EBX`, e utiliza a pilha para preservar resultados intermediários de operações. As condições e loops geram instruções `CMP` seguidas de saltos condicionais customizados com *labels* únicos.
-* **Back-end Hack (Nand2Tetris):** Gerencia variáveis como endereços de memória simbólicos, utilizando os registradores dedicados `A`, `D`, `M` e registradores temporários auxiliares (`R13`, `R14`) para manter a integridade das operações e traduzir loops eficientemente.
+:blue_book: **Front-end:** O *lexer* varre o código caractere por caractere convertendo-os em tokens tipados. Em seguida, o *parser* consome esses tokens aplicando regras gramaticais por descida recursiva, gerando nós estruturados na AST. Erros de sintaxe ou léxicos são capturados e tratados de forma amigável no console.
+
+:orange_book: **Back-end x86 (NASM):** Organiza variáveis na seção `.data`, mapeia registradores de uso geral como `EAX` e `EBX`, e utiliza a pilha para preservar resultados intermediários de operações. As condições e loops geram instruções `CMP` seguidas de saltos condicionais customizados com *labels* únicos.
+
+:notebook: **Back-end Hack (Nand2Tetris):** Gerencia variáveis como endereços de memória simbólicos, utilizando os registradores dedicados `A`, `D`, `M` e registradores temporários auxiliares (`R13`, `R14`) para manter a integridade das operações e traduzir loops eficientemente.
 
 ---
 
 ## Documentação Técnica Aprofundada
 
 Para mais detalhes sobre a especificação formal do projeto, acesse:
-* [Gramática e limitações da linguagem](docs/01_gramatica.md)
-* [Processo de transpiração para Assembly com exemplos detalhados](docs/02_transpilacao.md)
+
+:telescope: [Gramática e limitações da linguagem](docs/01_gramatica.md)
+
+:telescope: [Processo de transpiração para Assembly com exemplos detalhados](docs/02_transpilacao.md)
 
 ---
 
