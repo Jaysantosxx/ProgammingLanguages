@@ -1,0 +1,8 @@
+// Exemplo com multiplicação e loop mais complexo
+var x = 2;
+var y = 4;
+var produto = x * y;
+
+while (produto > 0) {
+    produto = produto - 2;
+}

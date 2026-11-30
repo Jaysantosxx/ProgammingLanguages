@@ -1,0 +1,13 @@
+// Programa principal da atividade
+// Mini Linguagem → Assembler
+//
+// Declara três variáveis inteiras, calcula a + b e
+// faz um loop subtraindo 1 de c até zerar.
+
+var a = 3;
+var b = 5;
+var c = a + b;
+
+while (c > 0) {
+    c = c - 1;
+}
